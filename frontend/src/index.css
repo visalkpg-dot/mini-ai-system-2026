@@ -1,39 +1,182 @@
 
 @import "tailwindcss";
 
-/* Dark Mode - Default */
+/* =================================
+   DARK MODE - DEFAULT
+================================= */
+
 :root {
   color-scheme: dark;
 
-  --bg-primary: #030712;
-  --bg-secondary: #111827;
-  --bg-card: #1f2937;
+  --bg-primary: #020617;
+  --bg-secondary: #071a3b;
+  --bg-card: #0b1f45;
 
-  --text-primary: #ffffff;
-  --text-secondary: #9ca3af;
+  --text-primary: #f8fafc;
+  --text-secondary: #a5b4d0;
 
-  --border-color: #374151;
+  --border-color: #1e3a8a;
+
+  --accent-color: #087cff;
+  --accent-hover: #0064e6;
+  --accent-light: #22d3ee;
 }
 
-/* Light Mode */
+/* =================================
+   LIGHT MODE
+================================= */
+
 html.light {
   color-scheme: light;
 
-  --bg-primary: #f9fafb;
+  --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
-  --bg-card: #f3f4f6;
+  --bg-card: #eff6ff;
 
-  --text-primary: #111827;
-  --text-secondary: #6b7280;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
 
-  --border-color: #e5e7eb;
+  --border-color: #dbeafe;
+
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #0891b2;
 }
 
-/* Global Styles */
+/* =================================
+   GLOBAL
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
 body {
+  margin: 0;
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
   background-color: var(--bg-primary);
   color: var(--text-primary);
+
+  font-family: Arial, Helvetica, sans-serif;
+
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* =================================
+   MEDIA
+================================= */
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* =================================
+   BUTTON
+================================= */
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =================================
+   INPUT
+================================= */
+
+input,
+textarea,
+select {
+  max-width: 100%;
+  font: inherit;
+}
+
+/* =================================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e40af;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* =================================
+   TEXT SELECTION
+================================= */
+
+::selection {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* =================================
+   RESPONSIVE BREAKPOINTS
+================================= */
+
+/* Mobile */
+@media (max-width: 639px) {
+  body {
+    font-size: 14px;
+  }
+
+  button {
+    min-height: 40px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 640px) and (max-width: 1023px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

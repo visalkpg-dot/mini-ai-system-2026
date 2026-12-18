@@ -25,10 +25,7 @@ function Login() {
   const completeLogin = async () => {
     const userData = await getCurrentUser();
 
-    queryClient.setQueryData(
-      ["currentUser"],
-      userData
-    );
+    queryClient.setQueryData(["currentUser"], userData);
 
     navigate("/chat", { replace: true });
   };
@@ -47,7 +44,6 @@ function Login() {
       });
 
       await completeLogin();
-
     } catch (err) {
       setError(
         err.response?.data?.detail ||
@@ -72,7 +68,6 @@ function Login() {
       await googleLogin(credentialResponse.credential);
 
       await completeLogin();
-
     } catch (err) {
       setError(
         err.response?.data?.detail ||
@@ -84,78 +79,102 @@ function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-4 py-10 text-[var(--text-primary)] transition-colors duration-200">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-4 py-8 text-[var(--text-primary)] transition-colors duration-200 sm:px-6 sm:py-10">
 
-      <div className="w-full max-w-md rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-8 shadow-xl">
+      {/* Login Card */}
+      <div className="w-full max-w-md rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-5 shadow-xl sm:p-8">
 
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-[var(--text-primary)]">
+        {/* Header */}
+        <div className="mb-7 text-center sm:mb-8">
+          <h1 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
             Mini AI System
           </h1>
 
-          <p className="mt-2 text-[var(--text-secondary)]">
+          <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
             Sign in to your account
           </p>
         </div>
 
+        {/* Login Form */}
         <form onSubmit={handleLogin} className="space-y-5">
 
+          {/* Email */}
           <div>
-            <label className="mb-2 block text-sm text-[var(--text-secondary)]">
+            <label
+              htmlFor="email"
+              className="mb-2 block text-sm text-[var(--text-secondary)]"
+            >
               Email
             </label>
 
             <input
+              id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
+              autoComplete="email"
               required
-              className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-3 text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-blue-500"
+              className="w-full min-w-0 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-blue-500 sm:text-base"
             />
           </div>
 
+          {/* Password */}
           <div>
-            <label className="mb-2 block text-sm text-[var(--text-secondary)]">
+            <label
+              htmlFor="password"
+              className="mb-2 block text-sm text-[var(--text-secondary)]"
+            >
               Password
             </label>
 
             <input
+              id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
+              autoComplete="current-password"
               required
               minLength={8}
-              className="w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-3 text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-blue-500"
+              className="w-full min-w-0 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)] focus:border-blue-500 sm:text-base"
             />
           </div>
 
+          {/* Error Message */}
           {error && (
-            <p className="rounded-lg bg-red-500/10 p-3 text-sm text-red-500">
+            <p
+              role="alert"
+              className="break-words rounded-lg bg-red-500/10 p-3 text-sm text-red-500"
+            >
               {error}
             </p>
           )}
 
+          {/* Login Button */}
           <button
             type="submit"
             disabled={loading || googleLoading}
-            className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-lg bg-blue-600 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
           >
             {loading ? "Logging in..." : "Login"}
           </button>
 
         </form>
 
+        {/* Divider */}
         <div className="my-6 flex items-center gap-3">
           <div className="h-px flex-1 bg-[var(--border-color)]" />
-          <span className="text-sm text-[var(--text-secondary)]">
+
+          <span className="text-xs text-[var(--text-secondary)] sm:text-sm">
             OR
           </span>
+
           <div className="h-px flex-1 bg-[var(--border-color)]" />
         </div>
 
-        <div className="flex justify-center">
+        {/* Google Login */}
+        <div className="flex w-full justify-center overflow-hidden">
           <GoogleLogin
             onSuccess={handleGoogleSuccess}
             onError={() => {
@@ -174,18 +193,20 @@ function Login() {
           </p>
         )}
 
+        {/* Register Link */}
         <p className="mt-6 text-center text-sm text-[var(--text-secondary)]">
           Don't have an account?{" "}
           <button
             type="button"
             onClick={() => navigate("/register")}
-            className="text-blue-500 transition hover:text-blue-400"
+            className="font-medium text-blue-500 transition hover:text-blue-400"
           >
             Register
           </button>
         </p>
 
-        <p className="mt-6 text-center text-sm text-[var(--text-secondary)]">
+        {/* Footer */}
+        <p className="mt-6 text-center text-xs text-[var(--text-secondary)] sm:text-sm">
           Mini AI System © 2026
         </p>
 

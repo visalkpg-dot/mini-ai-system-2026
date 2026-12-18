@@ -52,8 +52,14 @@ function Dashboard() {
   // Loading State
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-primary)] text-[var(--text-primary)]">
-        Loading...
+      <div className="flex min-h-dvh items-center justify-center bg-[var(--bg-primary)] px-4 text-[var(--text-primary)]">
+        <div className="text-center">
+          <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-blue-500/20 border-t-blue-500" />
+
+          <p className="text-sm text-[var(--text-secondary)]">
+            Loading your dashboard...
+          </p>
+        </div>
       </div>
     );
   }
@@ -61,9 +67,13 @@ function Dashboard() {
   // Error State
   if (isError || !user) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-[var(--bg-primary)] px-4 text-center text-[var(--text-primary)]">
 
-        <p className="text-red-400">
+        <h2 className="text-xl font-bold">
+          Unable to load Dashboard
+        </h2>
+
+        <p className="max-w-md break-words text-sm text-red-400">
           {error?.response?.data?.detail ||
             "Unable to load user information"}
         </p>
@@ -74,7 +84,7 @@ function Dashboard() {
             queryClient.setQueryData(["currentUser"], null);
             navigate("/login", { replace: true });
           }}
-          className="rounded-lg bg-blue-600 px-5 py-2 text-white transition hover:bg-blue-700"
+          className="min-h-11 rounded-lg bg-blue-600 px-5 py-2 font-medium text-white transition hover:bg-blue-700"
         >
           Back to Login
         </button>
@@ -84,97 +94,136 @@ function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+    <div className="min-h-dvh w-full overflow-x-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
 
       {/* Header */}
-      <header className="flex items-center justify-between border-b border-[var(--border-color)] px-8 py-5">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
 
-        <h1 className="text-2xl font-bold">
-          Mini AI System
-        </h1>
+        <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
 
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="rounded-lg bg-red-600 px-5 py-2 text-white transition hover:bg-red-700"
-        >
-          Logout
-        </button>
+          <div className="min-w-0">
+            <h1 className="truncate text-lg font-bold sm:text-xl lg:text-2xl">
+              Mini AI System
+            </h1>
 
+            <p className="hidden text-xs text-[var(--text-secondary)] sm:block">
+              Personal Dashboard
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="min-h-10 shrink-0 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700 sm:px-5"
+          >
+            Logout
+          </button>
+
+        </div>
       </header>
 
-      {/* Logout Error */}
-      {logoutError && (
-        <div className="mx-auto mt-4 max-w-5xl rounded-lg bg-red-500/10 p-4 text-red-400">
-          {logoutError}
-        </div>
-      )}
-
       {/* Main Content */}
-      <main className="mx-auto max-w-5xl px-6 py-12">
+      <main className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
 
-        <h2 className="text-3xl font-bold">
-          Welcome, {user.username}!
-        </h2>
+        {/* Welcome Section */}
+        <section>
+          <h2 className="break-words text-2xl font-bold sm:text-3xl lg:text-4xl">
+            Welcome, {user.username}!
+          </h2>
 
-        <p className="mt-2 text-[var(--text-secondary)]">
-          Welcome to your Mini AI System Dashboard.
-        </p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            Welcome to your Mini AI System Dashboard.
+          </p>
+        </section>
+
+        {/* Logout Error */}
+        {logoutError && (
+          <div className="mt-5 break-words rounded-lg border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
+            {logoutError}
+          </div>
+        )}
 
         {/* Dashboard Cards */}
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <section className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
 
           {/* User Information */}
-          <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6">
+          <div className="min-w-0 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 sm:p-6">
 
-            <h3 className="text-lg font-semibold text-blue-400">
-              User Information
-            </h3>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-xl">
+                👤
+              </div>
 
-            <div className="mt-5 space-y-3">
+              <h3 className="text-lg font-semibold text-blue-400">
+                User Information
+              </h3>
+            </div>
 
-              <p>
-                <span className="text-[var(--text-secondary)]">
-                  Username:
-                </span>{" "}
-                {user.username}
-              </p>
+            <div className="mt-6 space-y-4">
 
-              <p>
-                <span className="text-[var(--text-secondary)]">
-                  Email:
-                </span>{" "}
-                {user.email}
-              </p>
+              <div className="flex flex-col gap-1 border-b border-[var(--border-color)] pb-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <span className="text-sm text-[var(--text-secondary)]">
+                  Username
+                </span>
 
-              <p>
-                <span className="text-[var(--text-secondary)]">
-                  User ID:
-                </span>{" "}
-                {user.id}
-              </p>
+                <span className="break-all text-sm font-medium sm:text-right">
+                  {user.username}
+                </span>
+              </div>
 
-              <p>
-                <span className="text-[var(--text-secondary)]">
-                  Status:
-                </span>{" "}
+              <div className="flex flex-col gap-1 border-b border-[var(--border-color)] pb-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <span className="text-sm text-[var(--text-secondary)]">
+                  Email
+                </span>
 
-                <span className={user.is_active ? "text-green-400" : "text-red-400"}>
+                <span className="break-all text-sm font-medium sm:text-right">
+                  {user.email}
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-1 border-b border-[var(--border-color)] pb-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <span className="text-sm text-[var(--text-secondary)]">
+                  User ID
+                </span>
+
+                <span className="break-all text-sm font-medium sm:text-right">
+                  {user.id}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-sm text-[var(--text-secondary)]">
+                  Status
+                </span>
+
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                    user.is_active
+                      ? "bg-green-500/10 text-green-400"
+                      : "bg-red-500/10 text-red-400"
+                  }`}
+                >
                   {user.is_active ? "Active" : "Inactive"}
                 </span>
-              </p>
+              </div>
 
             </div>
           </div>
 
           {/* AI Assistant */}
-          <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-6">
+          <div className="flex min-w-0 flex-col rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] p-4 sm:p-6">
 
-            <h3 className="text-lg font-semibold text-blue-400">
-              AI Assistant
-            </h3>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-purple-500/10 text-xl">
+                🤖
+              </div>
 
-            <p className="mt-4 text-[var(--text-secondary)]">
+              <h3 className="text-lg font-semibold text-blue-400">
+                AI Assistant
+              </h3>
+            </div>
+
+            <p className="mt-5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
               Your AI assistant workspace will be available here.
             </p>
 
@@ -182,9 +231,20 @@ function Dashboard() {
               Coming soon...
             </p>
 
+            <div className="mt-auto pt-8">
+              <button
+                type="button"
+                onClick={() => navigate("/chat")}
+                className="min-h-11 w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+              >
+                Open AI Chat
+              </button>
+            </div>
+
           </div>
 
-        </div>
+        </section>
+
       </main>
     </div>
   );
