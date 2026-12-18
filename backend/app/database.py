@@ -42,7 +42,18 @@ if missing_variables:
     raise RuntimeError(
         f"Missing database environment variables: {', '.join(missing_variables)}"
     )
+# Resolve CA certificate path
+CA_PATH = Path(CA_PATH)
 
+if not CA_PATH.is_absolute():
+    CA_PATH = BACKEND_DIR / CA_PATH
+
+CA_PATH = CA_PATH.resolve()
+
+if not CA_PATH.is_file():
+    raise FileNotFoundError(
+        f"CA certificate not found: {CA_PATH}"
+    )
 
 # Create database URL
 DATABASE_URL = URL.create(
@@ -60,9 +71,8 @@ DATABASE_URL = URL.create(
 connect_args = {
     "ssl_verify_cert": True,
     "ssl_verify_identity": True,
-    "ssl_ca": CA_PATH,
+    "ssl_ca": str(CA_PATH),
 }
-
 
 # Create SQLAlchemy engine
 engine = create_engine(
