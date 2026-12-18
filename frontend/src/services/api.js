@@ -35,6 +35,7 @@ api.interceptors.response.use(
       "/api/auth/register",
       "/api/auth/refresh",
       "/api/auth/logout",
+      "/api/auth/google",
     ];
 
     const isExcluded = excludedUrls.some((url) =>
