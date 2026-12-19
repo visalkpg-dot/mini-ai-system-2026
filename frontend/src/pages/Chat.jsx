@@ -289,7 +289,7 @@ function Chat() {
         </header>
 
         {/* Messages Area */}
-        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-5 sm:px-5">
+        <main className="min-h-0 flex-1 overflow-y-auto px-3 py-5 sm:px-5">
           <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-4">
             {/* Empty Chat */}
             {messages.length === 0 && (
