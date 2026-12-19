@@ -201,7 +201,7 @@ function Chat() {
   }, [messages, loading]);
 
     return (
-    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] lg:flex-row">
+   <div className="fixed inset-0 flex w-full flex-col overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] lg:flex-row">
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">

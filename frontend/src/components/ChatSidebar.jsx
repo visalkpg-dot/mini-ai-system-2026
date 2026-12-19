@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 
 function ChatSidebar({
@@ -38,17 +37,11 @@ function ChatSidebar({
       <aside
         className={`
           fixed top-0 left-0 z-50
-          flex h-dvh w-72 max-w-[85vw] flex-col
+          flex h-full w-72 max-w-[85vw] flex-col
           border-r border-[var(--border-color)]
           bg-[var(--bg-secondary)]
           transition-transform duration-300 ease-in-out
-
-          ${
-            sidebarOpen
-              ? "translate-x-0"
-              : "-translate-x-full"
-          }
-
+          ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
           lg:translate-x-0
         `}
       >
@@ -102,9 +95,7 @@ function ChatSidebar({
                 >
                   <button
                     type="button"
-                    onClick={() =>
-                      handleSelectConversation(conversation.id)
-                    }
+                    onClick={() => handleSelectConversation(conversation.id)}
                     className="min-w-0 flex-1 truncate text-left text-sm text-[var(--text-primary)]"
                   >
                     {conversation.title || "New Conversation"}
@@ -112,9 +103,7 @@ function ChatSidebar({
 
                   <button
                     type="button"
-                    onClick={() =>
-                      onDeleteConversation?.(conversation.id)
-                    }
+                    onClick={() => onDeleteConversation?.(conversation.id)}
                     className="shrink-0 rounded px-2 text-lg text-[var(--text-secondary)] hover:text-red-400"
                     title="Delete conversation"
                     aria-label="Delete conversation"
