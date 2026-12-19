@@ -200,8 +200,8 @@ function Chat() {
     });
   }, [messages, loading]);
 
-  return (
-    <div className="relative flex min-h-[100svh] w-full flex-col overflow-x-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] lg:h-screen lg:flex-row">
+    return (
+    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] lg:flex-row">
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
@@ -257,13 +257,13 @@ function Chat() {
       />
 
       {/* Main Chat */}
-      <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col lg:ml-72">
+      <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:ml-72">
         {/* Header */}
-        <header className="relative z-30 flex shrink-0 items-center gap-3 border-b border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-3 sm:px-5">
+        <header className="sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-3 sm:px-5">
           <button
             type="button"
             onClick={() => setSidebarOpen((prev) => !prev)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xl hover:opacity-80"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xl hover:opacity-80 lg:hidden"
             title="Toggle Sidebar"
             aria-label="Toggle sidebar"
           >
@@ -331,11 +331,8 @@ function Chat() {
               <div className="flex justify-start">
                 <div className="flex max-w-full items-center gap-2 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-3 py-3 sm:px-4">
                   <span className="h-2 w-2 animate-bounce rounded-full bg-gray-400" />
-
                   <span className="h-2 w-2 animate-bounce rounded-full bg-gray-400 [animation-delay:150ms]" />
-
                   <span className="h-2 w-2 animate-bounce rounded-full bg-gray-400 [animation-delay:300ms]" />
-
                   <span className="ml-1 text-xs text-[var(--text-secondary)] sm:text-sm">
                     AI is thinking...
                   </span>
@@ -389,6 +386,7 @@ function Chat() {
       </div>
     </div>
   );
+
 }
 
 export default Chat;
