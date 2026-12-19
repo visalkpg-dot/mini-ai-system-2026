@@ -217,7 +217,7 @@ function Chat() {
   }, [messages, loading]);
 
   return (
-    <div className="relative flex h-dvh min-h-0 w-full overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+   <div className="relative flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] lg:flex-row">
 
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
@@ -281,12 +281,10 @@ function Chat() {
       />
 
       {/* Main Chat */}
-      <div className="flex min-w-0 flex-1 flex-col lg:ml-72">
+      <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col lg:ml-72">
 
         {/* Header */}
-        <header className="sticky top-0 z-30 flex shrink-0 items-center gap-3 border-b border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-3 sm:px-5">
-
-          {/* Menu Button */}
+        <header className="relative z-30 flex shrink-0 items-center gap-3 border-b border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-3 pt-[calc(12px+env(safe-area-inset-top))] sm:px-5">
           <button
             type="button"
             onClick={() => setSidebarOpen((prev) => !prev)}
